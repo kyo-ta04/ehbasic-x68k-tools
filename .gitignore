@@ -1,0 +1,16 @@
+# Generated / locally supplied files — never commit or redistribute
+build/
+basic68k.asm
+basic68k.inc
+basic68k_has.s
+basic68k_has.inc
+basic68k_x68.s
+basic68k_x68.inc
+*.o
+*.x
+*.X
+HAS060.X
+HLK.X
+run68
+run68.exe
+__pycache__/
