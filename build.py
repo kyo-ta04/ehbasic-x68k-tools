@@ -69,6 +69,13 @@ def main(argv=None):
                          "(output checks are then skipped)")
     args = ap.parse_args(argv)
 
+    for name, value in (("--run68", args.run68), ("--has", args.has),
+                        ("--hlk", args.hlk)):
+        if value and not Path(value).is_file():
+            print(f"error: {name} file not found: {value} "
+                  f"(check the actual file name, e.g. hlk301.x vs HLK.X)",
+                  file=sys.stderr)
+            return 2
     work = Path(args.work)
     work.mkdir(parents=True, exist_ok=True)
     py = sys.executable

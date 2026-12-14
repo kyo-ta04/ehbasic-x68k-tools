@@ -220,7 +220,12 @@ def main(argv=None):
         if not path.is_file():
             print(f"error: {path} not found", file=sys.stderr)
             return 2
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        # Line endings are not part of the revision identity: a CRLF
+        # copy (e.g. checked out / extracted on Windows) is the same
+        # source. Normalize before hashing; conversion itself reads
+        # with splitlines(), so CRLF input converts identically.
+        digest = hashlib.sha256(
+            path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         if digest != EXPECTED_SHA256[src_name]:
             print(f"warning: {src_name} SHA-256 {digest} != verified "
                   f"{EXPECTED_SHA256[src_name]}", file=sys.stderr)
@@ -241,7 +246,7 @@ def main(argv=None):
         stats2 = collections.Counter(); diffs2 = []
         out2 = convert_file(src_name, out_lines, stats2, diffs2)
         idempotent = (out_lines == out2)
-        (out_dir / out_name).write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+        (out_dir / out_name).write_text("\n".join(out_lines) + "\n", encoding="utf-8", newline="\n")
         defs_before, defs_after = label_defs(src_lines), label_defs(out_lines)
         report["files"][src_name] = {
             "lines": len(src_lines),
@@ -265,7 +270,7 @@ def main(argv=None):
     report["references_identical"] = refs_before == refs_after
     report["unreferenced_labels"] = sorted(l for l in labels if refs_before[l] == 0)
     (out_dir / "conversion-report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0
 

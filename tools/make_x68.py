@@ -47,8 +47,8 @@ MODE = ("script" if _args.script
         else "interactive" if _args.interactive
         else "unified")
 
-src = (IN_DIR / "basic68k_has.s").read_text()
-inc = (IN_DIR / "basic68k_has.inc").read_text()
+src = (IN_DIR / "basic68k_has.s").read_text(encoding="utf-8")
+inc = (IN_DIR / "basic68k_has.inc").read_text(encoding="utf-8")
 patches = []
 
 def patch_re(text, pattern, repl, count, note):
@@ -519,13 +519,13 @@ inc = patch_re(inc, r"^ram_addr\tEQU\t.*\n^ram_size\tEQU\t.*\n",
                1, "inc ram_size 256KB")
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-(OUT_DIR / "basic68k_x68.s").write_text(src)
-(OUT_DIR / "basic68k_x68.inc").write_text(inc)
+(OUT_DIR / "basic68k_x68.s").write_text(src, encoding="utf-8", newline="\n")
+(OUT_DIR / "basic68k_x68.inc").write_text(inc, encoding="utf-8", newline="\n")
 
 # label definition census (same rough rule as stage 1 report: col-0 label:)
 def labels(text):
     return re.findall(r"(?m)^([A-Za-z_][A-Za-z0-9_]*):", text)
-before = labels((IN_DIR / "basic68k_has.s").read_text())
+before = labels((IN_DIR / "basic68k_has.s").read_text(encoding="utf-8"))
 after = labels(src)
 print("patches:", patches)
 print("labels before/after:", len(before), len(after))

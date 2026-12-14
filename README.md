@@ -18,7 +18,7 @@ HAS 方言へ変換し、Human68k の実行形式（.X）として組み立て�
 - EhBASIC 68K ソース `basic68k.asm` / `basic68k.inc`
   （入手元の一例: https://github.com/satoshiokue/EhBASIC68k-EMU ）
   検証済みリビジョンの SHA-256 は下表の通りで、ビルド時に
-  自動照合されます
+  自動照合されます（CRLF 改行の写しも同一リビジョンとして受理）
 - run68x（Human68k CUI エミュレータ。ROM も Human68k 本体も不要）
   https://github.com/kg68k/run68x
 - HAS060.X（アセンブラ）と HLK.X（リンカ）
@@ -49,7 +49,7 @@ python3 build.py --src <フォルダ> --run68 <run68[.exe]> \
 Windows の例:
 
 ```bat
-py build.py --src C:\x68k\ehbasic --run68 C:\x68k\run68.exe ^
+py build.py --src C:\x68k\ehbasic-src --run68 C:\x68k\run68.exe ^
     --has C:\x68k\bin\HAS060.X --hlk C:\x68k\bin\HLK.X
 ```
 
