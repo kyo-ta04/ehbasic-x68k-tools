@@ -75,6 +75,8 @@ py build.py --src C:\x68k\ehbasic-src --run68 C:\x68k\run68.exe ^
 - 判定が合わない環境では `-i`（対話強制）/ `-s`（スクリプト強制）
   を付けてください。例: `run68.exe basic68k_x68.x -i`
 - 終了は Ctrl-Z。リダイレクト時は EOF で自動終了します
+- RUN 中の Ctrl-C は、Windows 版 run68x では BASIC の Break には
+  ならず、run68.exe ごと終了します（確認済み）
 - パイプ入力は対話経路に入り無入力になります。流し込みは
   ファイルリダイレクトを使ってください
 - LOAD / SAVE は未実装です（DOS ファイル I/O は今後の課題）
@@ -97,8 +99,9 @@ py build.py --src C:\x68k\ehbasic-src --run68 C:\x68k\run68.exe ^
 | basic68k_x68.x | 14,022B（HLK.X v3.01） |
 
 動作確認済み環境：run68x（Linux 版および Windows 版 v2.3.3）。
-Windows では無指定リダイレクトで ASCIIART プログラムの完走を
-確認しています。実 Human68k での動作は未確認です。
+Windows では無指定リダイレクトで ASCIIART プログラムの完走と、
+無指定のコンソール対話入力（プログラム入力→RUN）を確認しています。
+実 Human68k での動作は未確認です。
 
 HAS の警告メッセージは Shift_JIS のため、UTF-8 のターミナルでは
 文字化けして見えます。警告49件・エラー0が正常形です。

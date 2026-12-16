@@ -63,5 +63,8 @@ LOAD/SAVE（DOS ファイル I/O）の実装。
 - LOAD / SAVE は「Not implemented」のまま
 - 実 Human68k での動作（`_FILEDATE(0,0)` の戻り含む）は未確認。
   確認済みは run68x（Linux / Windows v2.3.3）
-- RUN 中 Ctrl-C の扱いは環境依存の可能性あり
-  （run68.exe ごと終了する場合がある）
+- Windows 無指定対話は確認済み（2026-12-14）。RUN 中 Ctrl-C は
+  Windows 版 run68x ではコンソールの Ctrl-C としてプロセス側に
+  届き、run68.exe ごと終了する（BASIC の Break にはならない、
+  2026-12-14 確認）。$03 バイトとして _INPOUT に現れないため、
+  ラッパ側では拾えない
